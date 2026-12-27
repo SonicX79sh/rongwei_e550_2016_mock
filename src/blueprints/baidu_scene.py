@@ -32,8 +32,8 @@ def sceneGetDevice():
     scenes = []
     for rs in items:
         scenes.append(int(rs['scene_id']))
-    scenes.reverse()
-    scenes.insert(0,1)
+    scenes.reverse() #反序
+    scenes.insert(0,scenes.pop()) #将最后一个元素移到开头
 
     data={
         'error_code':50000,
@@ -83,8 +83,8 @@ def radioCatalog():
             'channelinfo':{
                 'name'     :rs['artist'],
                 'artistid' :rs['uid'],
-                'thumb'    :rs.get('thumb') or thumb,
-                'avatar'   :rs.get('thumb') or thumb,
+                'thumb'    :(rs.get('thumb') or thumb) + '?thumb',
+                'avatar'   :(rs.get('thumb') or thumb) + '?avatar',
                 'count'    :str(rs['song_count']),
                 'channelid':rs['channelid'],
             }

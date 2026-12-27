@@ -2,7 +2,7 @@
 
 from flask import Blueprint,request,jsonify,abort,redirect
 from db import get_db
-import random,time
+import random,time,re
 
 MUSIC_HOST="http://openapi.baidu.com"
 
@@ -50,13 +50,13 @@ def radio_song_list():
                 'album_title'  : row['album'] if row['album'] else '',
                 'album_id'     : '0',
                 'file_duration': str(round(int(row['duration']) / 1000)),
-                'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}",
-                'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}",
-                "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}",
+                'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}?pic_small",
+                'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}?pic_big",
+                "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}?pic_s500",
                 'lrclink'      : f"{MUSIC_HOST}/lyric/{row['uid']}",
                 'catlog'       : row['catlog'] if row['catlog'] else '',
                 'bitrate'      : [{
-                    'file_bitrate'   : row['bitrate'],
+                    'file_bitrate'   : re.search('\d+',row['bitrate']).group(),
                     'file_link'      : f"{MUSIC_HOST}/music/{row['uid']}", #必须是完整url
                     'file_extension' : row['extension'],
                     'file_size'      : str(row['filesize']),
@@ -139,13 +139,13 @@ def song_recommand_list():
             'album_title'  : row['album'] if row['album'] else '',
             'album_id'     : '0',
             'file_duration': str(round(int(row['duration']) / 1000)),
-            'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}",
-            'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}",
-            "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}",
+            'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}?pic_small",
+            'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}?pic_big",
+            "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}?pic_s500",
             'lrclink'      : f"{MUSIC_HOST}/lyric/{row['uid']}",
             'catlog'       : row['catlog'] if row['catlog'] else '',
             'bitrate'      : [{
-                'file_bitrate'   : row['bitrate'],
+                'file_bitrate'   : re.search('\d+',row['bitrate']).group(),
                 'file_link'      : f"{MUSIC_HOST}/music/{row['uid']}", #必须是完整url
                 'file_extension' : row['extension'],
                 'file_size'      : str(row['filesize']),
@@ -225,13 +225,13 @@ def song_smart_list():
                 'album_title'  : row['album'] if row['album'] else '',
                 'album_id'     : '0',
                 'file_duration': str(round(int(row['duration']) / 1000)),
-                'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}",
-                'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}",
-                "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}",
+                'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}?pic_small",
+                'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}?pic_big",
+                "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}?pic_s500",
                 'lrclink'      : f"{MUSIC_HOST}/lyric/{row['uid']}",
                 'catlog'       : row['catlog'] if row['catlog'] else '',
                 'bitrate'      : [{
-                    'file_bitrate'   : row['bitrate'],
+                    'file_bitrate'   : re.search('\d+',row['bitrate']).group(),
                     'file_link'      : f"{MUSIC_HOST}/music/{row['uid']}", #必须是完整url
                     'file_extension' : row['extension'],
                     'file_size'      : str(row['filesize']),

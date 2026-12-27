@@ -4,7 +4,7 @@ from flask import Blueprint,jsonify
 
 bp = Blueprint('baidu_cube', __name__)
 
-#未捕获交互信息,返回空字段
+#交互信息,返回空字段
 @bp.route('/rest/2.0/music/cube/tactics')
 @bp.route('/rest/2.0/music/cube/start')
 @bp.route('/rest/2.0/music/cube/material')

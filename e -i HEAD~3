@@ -1,0 +1,37 @@
+[33mcommit d9498018c8b3d54f8ba90b48143c06ea69ea8fa0[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: SonicX79sh <9154558@qq.com>
+Date:   Sun Dec 27 16:38:42 2026 +0800
+
+    移动 app.py 到 src 目录
+
+[33mcommit 6f1fafb06578c8ffaea5d81c758ee699d4792555[m
+Author: SonicX79sh <9154558@qq.com>
+Date:   Sun Dec 27 00:54:47 2026 +0800
+
+    Add files via upload
+
+[33mcommit 83822f84f41cbb7eca99539c7f01fd2f2ad73567[m[33m ([m[1;33mtag: [m[1;33m打包[m[33m)[m
+Author: SonicX79sh <9154558@qq.com>
+Date:   Sun Dec 27 00:03:54 2026 +0800
+
+    Update README.md
+
+[33mcommit 3ef6a0c2751e08ae232c57d2e25ab91a6d3e919e[m
+Author: SonicX79sh <9154558@qq.com>
+Date:   Sun Dec 27 00:02:10 2026 +0800
+
+    Update README with required host domain names
+    
+    Added required host domain names for the service.
+
+[33mcommit f7f7398b4d5ec0ed8b78246012cebcef1cb7f1ef[m
+Author: SonicX79sh <9154558@qq.com>
+Date:   Sat Dec 26 23:58:54 2026 +0800
+
+    Add files via upload
+
+[33mcommit 68be3201066554c40cafd1c702f5393e1bfe751b[m
+Author: SonicX79sh <9154558@qq.com>
+Date:   Sat Dec 26 23:42:33 2026 +0800
+
+    Initial commit

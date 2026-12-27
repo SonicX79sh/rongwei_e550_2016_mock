@@ -1,6 +1,6 @@
 """站点根路由。"""
 
-from flask import Blueprint,request,jsonify,current_app,send_file
+from flask import Blueprint,current_app,send_file
 from db import get_db
 from pathlib import Path
 import os

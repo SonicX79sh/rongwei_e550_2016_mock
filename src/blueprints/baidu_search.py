@@ -2,7 +2,7 @@
 
 from flask import Blueprint,request,jsonify,current_app
 from db import get_db
-import random
+import random,re
 
 bp = Blueprint('baidu_search', __name__)
 
@@ -12,7 +12,7 @@ MUSIC_HOST="http://openapi.baidu.com"
 @bp.route('/rest/2.0/music/search/lrcpic')
 def search_lrcpic():
     #query传参格式为：<歌曲名>$$<歌手名>
-    query=request.args.get('query').strip()
+    query=request.args.get('query','').strip()
     if(query):
         #解析 query
         parts=query.split('$$')
@@ -30,7 +30,7 @@ def search_lrcpic():
         ).fetchone()
         
         if(rs):
-            dummyPic=f"{MUSIC_HOST}/cover/{rs['uid']}"
+            #dummyPic=f"{MUSIC_HOST}/cover/{rs['uid']}"
             songInfo={'songinfo':[{
                 'song_id'     : str(rs['id']),
                 'title'       : rs['title'],
@@ -38,11 +38,11 @@ def search_lrcpic():
                 'lrclink'     : f"{MUSIC_HOST}/lyric/{rs['uid']}",
                 'album_id'    : 0, #专辑id
                 'artist_id'   : 0, #歌手id
-                'pic_s1000'   : dummyPic,
-                'pic_s500'    : dummyPic,
-                'pic_s180'    : dummyPic,
-                'avatar_s500' : dummyPic,
-                'avatar_s180' : dummyPic,
+                'pic_s1000'   : f"{MUSIC_HOST}/cover/{rs['uid']}?pic_s1000",
+                'pic_s500'    : f"{MUSIC_HOST}/cover/{rs['uid']}?pic_s500",
+                'pic_s180'    : f"{MUSIC_HOST}/cover/{rs['uid']}?pic_s180",
+                'avatar_s500' : f"{MUSIC_HOST}/cover/{rs['uid']}?avatar_s500",
+                'avatar_s180' : f"{MUSIC_HOST}/cover/{rs['uid']}?avatar_s180",
             }]
             }
         else:
@@ -112,13 +112,13 @@ def search_songs():
             'album_title'  : row['album'] if row['album'] else '',
             'album_id'     : '0',
             'file_duration': str(round(int(row['duration']) / 1000)),
-            'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}",
-            'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}",
-            "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}",
+            'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}?pic_small",
+            'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}?pic_big",
+            "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}?pic_s500",
             'lrclink'      : f"{MUSIC_HOST}/lyric/{row['uid']}",
             'catlog'       : row['catlog'] if row['catlog'] else '',
             'bitrate'      : [{
-                'file_bitrate'   : "128", #row['bitrate'],
+                'file_bitrate'   : re.search('\d+',row['bitrate']).group(),
                 'file_link'      : f"{MUSIC_HOST}/music/{row['uid']}", #必须是完整url
                 'file_extension' : row['extension'],
                 'file_size'      : str(row['filesize']),
@@ -182,14 +182,14 @@ def song_get_infos():
             'album_title'  : row['album'] if row['album'] else '',
             'album_id'     : '0',
             'file_duration': str(round(int(row['duration']) / 1000)),
-            'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}",
-            'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}",
-            "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}",
+            'pic_small'    : f"{MUSIC_HOST}/cover/{row['uid']}?pic_small",
+            'pic_big'      : f"{MUSIC_HOST}/cover/{row['uid']}?pic_big",
+            "pic_s500"     : f"{MUSIC_HOST}/cover/{row['uid']}?pic_s500",
             'lrclink'      : f"{MUSIC_HOST}/lyric/{row['uid']}",
             'catlog'       : row['catlog'] if row['catlog'] else '',
         }
         bitrate=[{
-            'file_bitrate'   : row['bitrate'],
+            'file_bitrate'   : re.search('\d+',row['bitrate']).group(),
             'file_link'      : f"{MUSIC_HOST}/music/{row['uid']}", #必须是完整url
             'file_extension' : row['extension'],
             'file_size'      : str(row['filesize']),
